@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conhecer para preservar: A fauna de Palhoça e seus habitats</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topo">
+    <div class="container">
+      <p class="selo-ods">UNINTER · Atividade Extensionista · ODS 04, 13, 14 e 15</p>
+      <h1>Conhecer para preservar: A fauna de Palhoça e seus habitats</h1>
+      <p class="subtitulo">Catálogo educativo A–Z, comparador, glossário ecológico, ODS e quiz interativo sobre a biodiversidade de Palhoça (SC).</p>
+
+      <nav class="abas" aria-label="Navegação principal">
+        <button class="aba ativa" data-secao="secao-catalogo" type="button">Catálogo</button>
+        <button class="aba" data-secao="secao-guia" type="button">Comparador &amp; Glossário</button>
+        <button class="aba" data-secao="secao-quiz" type="button">Quiz &amp; Conquistas</button>
+        <button class="aba" data-secao="ods" type="button">ODS</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- CATÁLOGO -->
+    <section id="secao-catalogo" class="secao ativa" aria-label="Catálogo da fauna">
+      <div id="painel-numeros" class="painel-numeros" aria-label="Resumo numérico da fauna"></div>
+
+      <div id="carta-do-dia" class="carta-dia-box" aria-live="polite"></div>
+
+      <div class="controles">
+        <label for="filtro-grupo">Grupo:</label>
+        <select id="filtro-grupo">
+          <option value="Todos">Todos</option>
+          <option value="Ave">Ave</option>
+          <option value="Mamífero">Mamífero</option>
+          <option value="Costeiro/Aquático">Costeiro/Aquático</option>
+          <option value="Réptil">Réptil</option>
+          <option value="Anfíbio">Anfíbio</option>
+        </select>
+
+        <label for="busca-animal">Pesquisar:</label>
+        <input id="busca-animal" type="search" placeholder="Ex.: boto-cinza, coruja, teiú..." />
+      </div>
+
+      <div class="layout-catalogo">
+        <ul id="lista-animais" class="lista-animais"></ul>
+        <aside id="ficha-animal" class="ficha-animal" aria-live="polite">
+          <p>Selecione uma espécie para ver a ficha, o habitat e a fotografia.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- GLOSSÁRIO -->
+    <section id="secao-guia" class="secao" aria-label="Comparador de espécies e glossário ecológico">
+      <div class="curiosidades-header">
+        <h2>Comparador rápido: espécies parecidas</h2>
+        <p>Veja lado a lado como diferenciar animais de Palhoça que costumam gerar dúvidas na observação.</p>
+      </div>
+      <div class="controles-comparador">
+        <button class="btn-filtro-comp ativo" data-comp="felinos" type="button">Felinos de Palhoça</button>
+        <button class="btn-filtro-comp" data-comp="costeiras" type="button">Aves costeiras</button>
+      </div>
+      <div id="comparador-grid" class="cards-grid"></div>
+
+      <div class="curiosidades-header espaco-topo">
+        <h2>Glossário ecológico</h2>
+        <p>Termos simples para apoiar aulas, trilhas e conversas em família.</p>
+      </div>
+      <div class="controles">
+        <label for="busca-glossario">Buscar termo:</label>
+        <input id="busca-glossario" class="busca" type="search" placeholder="Ex.: bioindicador, restinga..." />
+      </div>
+      <div id="glossario-grid" class="cards-grid"></div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="secao-quiz" class="secao" aria-label="Quiz interativo e histórico de conquistas">
+      <div class="curiosidades-header">
+        <h2>Quiz: Fauna e ODS em Palhoça</h2>
+        <p>Acerte pelo menos <strong>6 de 10</strong> para vencer e desbloquear o pinguim fofo, ou <strong>10/10</strong> para conquistar o gatinho coroado.</p>
+      </div>
+      <div id="painel-conquistas" class="painel-conquistas" aria-label="Histórico de conquistas"></div>
+      <div id="quiz-container"></div>
+    </section>
+
+    <!-- ODS -->
+    <section id="ods" class="secao" aria-label="Objetivos de Desenvolvimento Sustentável">
+      <div class="curiosidades-header">
+        <h2>O que significa cada ODS no projeto</h2>
+        <p>Veja como os Objetivos de Desenvolvimento Sustentável se conectam à fauna, aos habitats e à educação ambiental em Palhoça.</p>
+      </div>
+      <div id="ods-explicacao-grid" class="cards-grid"></div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <p>UNINTER · Conhecer para preservar: A fauna de Palhoça e seus habitats · Imagens em <code>img/</code> com contingência vetorial em <code>site.js</code>.</p>
+
+      <details class="fluxo-box">
+        <summary>Registro local de fluxo de dados (usuário, data, horário e ação — para evidência do relatório)</summary>
+        <div class="fluxo-controles">
+          <label for="nome-usuario-fluxo">Usuário:</label>
+          <input id="nome-usuario-fluxo" type="text" placeholder="Ex.: Maria (professora)" />
+          <button type="button" class="btn-secundario" id="btn-salvar-usuario">Salvar usuário</button>
+          <button type="button" class="btn-secundario" id="btn-exportar-csv">Exportar CSV</button>
+          <button type="button" class="btn-secundario" id="btn-limpar-fluxo">Limpar log</button>
+        </div>
+        <div class="fluxo-tabela-wrap">
+          <table class="fluxo-tabela">
+            <thead>
+              <tr>
+                <th>Usuário</th>
+                <th>Data</th>
+                <th>Horário</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+            <tbody id="fluxo-acessos-tbody"></tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </footer>
+
+  <script src="site.js"></script>
+</body>
+</html>
